@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0a0b" />
+  <meta name="description" content="MIFFY is an Indonesian experimental artist, researcher and storyteller working across writing, zines, live-coded electronic music, installation and creative research." />
+  <title>MIFFY | Experimental Artist, Researcher & Storyteller</title>
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://bymippy.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bymippy.com/" />
+  <meta property="og:title" content="MIFFY | Experimental Artist, Researcher & Storyteller" />
+  <meta property="og:description" content="An archive of sound, zines, writing, installation, and research-led creative work by MIFFY." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MIFFY | Experimental Artist, Researcher & Storyteller" />
+  <meta name="twitter:description" content="Music, zines, writing, installation and research-led work by MIFFY." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"MIFFY","url":"https://bymippy.com/","description":"Indonesian experimental artist, researcher and storyteller working across music, writing, zines, installations and research.","knowsAbout":["Live coding","Experimental electronic music","Zines","Poetry","Food systems","Cultural research","Brand storytelling"]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0a0b;--panel:#151315;--cream:#efeae4;--muted:#9d989c;--line:#3a3639;--pink:#e3a9be;--max:1470px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--cream);background:var(--bg);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased; }
+    body::before{content:"";pointer-events:none;position:fixed;inset:0;z-index:90;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");}
+    a{color:inherit;text-decoration:none}button{font:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+    ::selection{background:var(--pink);color:var(--bg)}
+    .mono{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.105em;text-transform:uppercase}
+    .wrap{max-width:var(--max);margin:auto;padding-left:clamp(22px,4vw,72px);padding-right:clamp(22px,4vw,72px)}
+    .header{z-index:50;position:absolute;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding-top:30px;padding-bottom:30px;gap:20px}
+    .brand{font-weight:700;letter-spacing:-.07em;font-size:23px;white-space:nowrap}.brand span{color:var(--pink)}
+    .nav{display:flex;align-items:center;gap:clamp(16px,2.8vw,45px)}.nav a{font-size:11px;text-transform:uppercase;letter-spacing:.13em;transition:color .2s}.nav a:hover{color:var(--pink)}
+    .nav .contact-link{border:1px solid #777077;padding:13px 19px;border-radius:999px}
+    .hero{min-height:870px;height:min(980px,100svh);position:relative;overflow:hidden;isolation:isolate;background:#0a090b}
+    #hydra-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-3;opacity:.88;filter:contrast(1.18)}
+    .hero::before{content:"";z-index:-2;position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,8,.83) 0%,rgba(8,7,8,.43) 33%,rgba(8,7,8,.02) 75%),linear-gradient(0deg,#0b0a0b 0%,transparent 25%,transparent 75%,rgba(8,7,8,.35) 100%)}
+    .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 80% 43%,transparent 0%,rgba(0,0,0,.21) 60%,rgba(0,0,0,.4) 100%)}
+    .fallback-art{position:absolute;inset:-20%;z-index:-4;background:repeating-conic-gradient(from 10deg at 69% 46%,#0b0a0b 0deg 12deg,#aaa4a7 15deg 16deg,#141315 20deg 34deg,#d8d0d2 35deg 36deg,#0a090a 39deg 53deg);filter:blur(17px) contrast(2);animation:turn 35s linear infinite}
+    @keyframes turn {to{transform:rotate(360deg)}}
+    .hero-inner{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:80px;position:relative}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:#ddd3d8}.point{display:inline-block;border-radius:50%;height:6px;width:6px;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+    h1{font-size:clamp(78px,12vw,205px);font-weight:500;line-height:.79;letter-spacing:-.115em;margin:32px 0 30px;max-width:950px}
+    h1 em{font-family:"Italiana",serif;font-weight:400;letter-spacing:-.075em;display:block;color:#f2c4d1;font-size:1.13em;margin-left:.05em}
+    .hero-description{font-size:clamp(14px,1.3vw,17px);line-height:1.6;max-width:370px;color:#d1cbd0}
+    .hero-lower{position:absolute;bottom:45px;left:clamp(22px,4vw,72px);right:clamp(22px,4vw,72px);display:flex;justify-content:space-between;align-items:end;gap:22px}
+    .scroll-line{display:flex;gap:14px;align-items:center}.scroll-line .dash{height:1px;background:#cfc5ca;width:40px}
+    .visual-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .visual-controls button{cursor:pointer;color:#e6e0e3;border:1px solid #807b80;background:#161315b8;border-radius:40px;padding:12px 17px;transition:background .2s,border-color .2s}
+    .visual-controls button:hover,.visual-controls button.active{background:#e4acc0;color:#171015;border-color:#e4acc0}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;padding-top:115px;padding-bottom:43px;border-bottom:1px solid var(--line);gap:24px}
+    .section-heading h2{font-weight:500;letter-spacing:-.07em;line-height:.93;font-size:clamp(54px,7.2vw,104px);margin:18px 0 0}
+    .section-heading .sub{max-width:280px;font-size:14px;line-height:1.6;color:var(--muted)}
+    .index{color:var(--pink)}
+    .filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:30px 0}
+    .filter{font-size:11px;color:#a8a0a5;background:transparent;padding:11px 17px;border:1px solid #484148;border-radius:30px;cursor:pointer;transition:.2s}
+    .filter:hover,.filter.active{background:var(--cream);border-color:var(--cream);color:var(--bg)}
+    .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+    .project{min-width:0}.project[hidden]{display:none}.project-image{position:relative;overflow:hidden;aspect-ratio:1.28;background:#211d22;display:block}.project-image::after{content:"↗";position:absolute;right:22px;top:20px;display:grid;place-items:center;background:#efeae4;color:#151015;border-radius:50%;width:42px;height:42px;font-size:22px;opacity:0;transform:translateY(8px);transition:.25s}.project:hover .project-image::after{opacity:1;transform:translateY(0)}
+    .project-image .art{width:100%;height:100%;transition:transform .65s cubic-bezier(.2,.65,.2,1);position:relative;overflow:hidden}.project:hover .art{transform:scale(1.055)}
+    .art-one{background:radial-gradient(ellipse at 48% 52%,#ecb0ca 0%,#ba8eaa 14%,transparent 43%),repeating-radial-gradient(ellipse at 50% 53%,#211921 0px,#211921 8px,#bda7b6 9px,#1c141a 14px,#0e0b0d 20px);filter:contrast(1.3)}
+    .art-one::after{content:"";position:absolute;inset:0;transform:rotate(-22deg) scale(1.7);background:repeating-linear-gradient(95deg,transparent 0px,transparent 7px,#0e0a0d 8px,transparent 10px);mix-blend-mode:multiply}
+    .art-two{background:linear-gradient(145deg,#4d3a43,#110f12 40%,#a08690 100%)}.art-two:before{content:"";position:absolute;width:68%;aspect-ratio:.74;border-radius:50%;top:10%;left:16%;background:radial-gradient(ellipse at 50% 40%,#e7c6c7,#8b6d7d 30%,#100e10 68%);box-shadow:0 0 60px #ceb3b688;filter:contrast(1.35)}.art-two:after{content:"A STUDY OF\A SOFT POWER";white-space:pre;position:absolute;bottom:10%;left:8%;font-family:Italiana,serif;font-size:clamp(27px,4vw,68px);line-height:.9;text-shadow:0 2px 20px #000;color:#eee4e4}
+    .art-three{background:repeating-conic-gradient(from 4deg at 50% 50%,#e9e4dc 0deg 3deg,#090909 6deg 9deg,#625c60 11deg 17deg,#0b0b0c 20deg 30deg);filter:contrast(1.7)}.art-three:after{content:"";inset:13%;position:absolute;border:1px solid #f0e8e3;border-radius:50%;box-shadow:0 0 0 35px #08070980,0 0 0 100px #110e10a0;background:radial-gradient(circle,#181315 5%,#ddd5d0 8%,#080708 14%,#bbb4b5 19%,#090909 25%,transparent 50%)}
+    .art-four{background:linear-gradient(50deg,#a6a0a1 0%,#2d202a 35%,#0b090b 100%)}.art-four:before{content:"";position:absolute;inset:-50%;background:repeating-radial-gradient(ellipse at 45% 50%,transparent 0px,transparent 7px,#ddd1d0 9px,#0a0808 11px,#110e12 15px);transform:rotate(-24deg);opacity:.68}.art-four:after{content:"FIELD\A NOTES / 001";white-space:pre;position:absolute;top:9%;left:8%;font-family:"DM Mono",monospace;font-size:clamp(19px,2.5vw,38px);line-height:1.1;letter-spacing:-.08em}
+    .project-meta{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:18px 2px 6px}.project-name{font-size:clamp(23px,2.6vw,38px);letter-spacing:-.06em;font-weight:500}.project-type{color:var(--muted);font-size:10px;text-transform:uppercase;font-family:"DM Mono";letter-spacing:.06em;white-space:nowrap}
+    .project-description{font-size:13px;color:var(--muted);padding:0 2px;line-height:1.5;margin:0}
+    .statement{padding-top:155px;padding-bottom:155px;display:grid;grid-template-columns:1fr 2.1fr;gap:60px;align-items:start}
+    .statement p{font-family:Italiana,serif;font-size:clamp(36px,4.7vw,73px);line-height:1.17;letter-spacing:-.024em;margin:0}.statement p span{color:var(--pink)}
+    .about{background:#e9e3df;color:#211d20}.about-grid{padding-top:110px;padding-bottom:120px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,150px)}
+    .about h2{font-size:clamp(58px,8vw,118px);font-weight:500;letter-spacing:-.09em;line-height:.88;margin:25px 0 45px}.about h2 em{font-family:Italiana,serif;font-weight:400;color:#936175}
+    .about-body{padding-top:55px}.about-body .lead{font-size:clamp(21px,2.3vw,32px);line-height:1.34;letter-spacing:-.04em;margin:0 0 30px}.about-body .small{font-size:15px;line-height:1.9;max-width:540px;color:#655d62}
+    .disciplines{display:flex;gap:9px;flex-wrap:wrap;margin-top:35px}.disciplines span{border:1px solid #b7acb3;border-radius:25px;padding:11px 13px;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+    .contact{padding-top:130px;padding-bottom:90px}.contact h2{font-weight:500;font-size:clamp(65px,11vw,168px);line-height:.9;letter-spacing:-.105em;margin:25px 0 40px}.contact h2 em{color:var(--pink);font-family:Italiana,serif;font-weight:400}.contact-row{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:35px;margin-top:70px}.email{font-size:clamp(20px,3vw,40px);letter-spacing:-.05em;border-bottom:1px solid var(--pink);padding-bottom:9px}.socials{display:flex;gap:27px;flex-wrap:wrap}.socials a{color:#b2a9af;font-size:11px;text-transform:uppercase;letter-spacing:.07em}.socials a:hover{color:var(--pink)}
+    footer{border-top:1px solid var(--line);padding-top:27px;padding-bottom:35px;display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;color:#90858d}
+    .notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#efeae4;color:#181518;padding:12px 18px;border-radius:50px;font:11px "DM Mono",monospace;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}.notice.show{opacity:1}
+    @media(max-width:800px){.hero{min-height:720px;height:95svh}.header{padding-top:23px}.nav{gap:15px}.nav a{font-size:9px}.nav .contact-link{padding:10px 12px}.hero::before{background:linear-gradient(90deg,#080708ae,transparent),linear-gradient(0deg,#0b0a0b,transparent 32%)}.hero-lower{bottom:26px}.section-heading{padding-top:75px}.work-grid{gap:26px 13px}.project-type{white-space:normal;text-align:right}.statement{grid-template-columns:1fr;gap:38px;padding-top:100px;padding-bottom:100px}.about-grid{grid-template-columns:1fr;padding-top:75px;padding-bottom:80px;gap:0}.about-body{padding-top:0}.contact{padding-top:95px}}
+    @media(max-width:560px){.header{align-items:flex-start}.nav{gap:17px;padding-top:8px}.nav a:nth-child(2){display:none}.brand{font-size:20px}h1{font-size:clamp(72px,17vw,108px);margin-top:25px}.hero-description{max-width:300px}.hero-lower{align-items:flex-start;flex-direction:column;gap:25px}.visual-controls{justify-content:flex-start}.visual-controls button{font-size:9px;padding:10px 12px}.section-heading{align-items:start;flex-direction:column;gap:10px}.section-heading .sub{margin-top:0}.work-grid{grid-template-columns:1fr}.project-image{aspect-ratio:1.23}.project-type{white-space:nowrap}.statement p{font-size:46px}.about h2{font-size:74px}.contact h2{font-size:79px}.contact-row{margin-top:40px}.socials{gap:20px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fallback-art{animation:none}.project-image .art{transition:none}}
+
+    .art-five{background:repeating-linear-gradient(0deg,transparent 0 9px,#e6bfd222 10px 11px,transparent 12px 19px),radial-gradient(ellipse at 63% 38%,#9e566e,#27141e 42%,#090809 79%);display:flex;flex-direction:column;justify-content:space-between;padding:8%;}
+    .cover-tag,.cover-bottom{font-family:"DM Mono",monospace;font-size:clamp(9px,1vw,13px);letter-spacing:.16em;color:#e9d9e1}.cover-title{font-family:Italiana,serif;font-size:clamp(45px,6vw,105px);line-height:.86;letter-spacing:-.05em;color:#f8dbe8}
+    .art-six{background:#b9a6a8;display:grid;place-items:center;padding:7%;background-image:repeating-linear-gradient(100deg,#c2afb1 0px,#c2afb1 2px,#cab8bb 3px,#b1a1a5 4px)}.zine-paper{background:#f1e7df;color:#22191d;width:68%;height:92%;padding:7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:20px 17px 0 #47323b8f;transform:rotate(-7deg);border:1px solid #8a797f}.zine-paper .cover-tag{color:#52454b;font-size:10px}.zine-paper strong{font-family:Italiana,serif;font-size:clamp(34px,4.5vw,75px);font-weight:400;line-height:.91;letter-spacing:-.05em}.zine-mark{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.1em;line-height:1.6}
+    .feature-section{display:grid;grid-template-columns:1fr 2.1fr;gap:60px;padding-top:100px;padding-bottom:105px;border-top:1px solid var(--line)}.feature-content h2{font-size:clamp(47px,7vw,99px);font-weight:500;letter-spacing:-.08em;line-height:1;max-width:800px;margin:0 0 32px}.feature-content h2 em{font-family:Italiana,serif;font-weight:400;color:var(--pink)}.feature-content p{font-size:clamp(17px,2vw,24px);line-height:1.5;max-width:680px;color:#d4cbd1}.feature-links{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:38px 0;flex-wrap:wrap}.feature-links a{color:var(--pink);font-size:14px}.feature-links small{color:var(--muted);font-size:10px}.feature-placeholder{min-height:150px;border:1px dashed #595058;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px;color:#aaa0a8;background:linear-gradient(110deg,#1a1419,#0c0b0c)}
+    @media(max-width:800px){.feature-section{grid-template-columns:1fr;gap:25px}.nav{gap:12px}.nav a{font-size:9px}}@media(max-width:560px){.nav a:nth-child(4){display:none}.feature-section{padding-top:75px;padding-bottom:75px}.zine-paper strong{font-size:48px}}
+  </style>
+</head>
+<body>
+  <header class="header wrap" id="top">
+    <a class="brand" href="#top" aria-label="Go to top">MIFFY<span>✳</span></a>
+    <nav class="nav" aria-label="Main navigation"><a href="#work">Works</a><a href="#music">Music</a><a href="#zines">Zines</a><a href="#about">Practice</a><a class="contact-link" href="#contact">Let's connect ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="fallback-art" aria-hidden="true"></div>
+      <canvas id="hydra-canvas" aria-label="Generative monochrome Hydra artwork"></canvas>
+      <div class="hero-inner wrap">
+        <div class="eyebrow mono"><span class="point"></span> Independent creative practice <span style="opacity:.65">/ Jakarta & beyond</span></div>
+        <h1 id="hero-title">MY NAME<br><em>IS MIFFY.</em></h1>
+        <p class="hero-description">MIFFY — Indonesian experimental artist, researcher, and storyteller working across installation, writing, live-coded music, and cultural inquiry. Between systems, stories, and senses.</p>
+      </div>
+      <div class="hero-lower">
+        <div class="scroll-line mono"><span class="dash"></span> Scroll to explore <span style="color:#a49da1">[ 01—06 ]</span></div>
+        <div class="visual-controls mono">
+          <span style="margin-right:7px;color:#bfb7bc">Hydra / Live visual</span>
+          <button id="demo-toggle" class="active" type="button" aria-pressed="true">◉ Demo mode</button>
+          <button id="mic-toggle" type="button" aria-pressed="false">♩ Enable microphone</button>
+        </div>
+      </div>
+    </section>
+    <section id="work" class="wrap" aria-labelledby="work-title">
+      <div class="section-heading"><div><div class="mono index">01 / Archive</div><h2 id="work-title">Selected works<span style="color:var(--pink)">.</span></h2></div><p class="sub">An evolving archive of live-coded sound, experimental visuals, writing, research, and brand identities. The works below are illustrative placeholders.</p></div>
+      <div class="filters" role="group" aria-label="Filter works"><button class="filter active" data-filter="all" type="button" aria-pressed="true">All projects (06)</button><button class="filter" data-filter="sound" type="button" aria-pressed="false">Sound & performance</button><button class="filter" data-filter="visual" type="button" aria-pressed="false">Visual & code</button><button class="filter" data-filter="identity" type="button" aria-pressed="false">Identity & branding</button><button class="filter" data-filter="writing" type="button" aria-pressed="false">Writing & poetry</button><button class="filter" data-filter="research" type="button" aria-pressed="false">Research & inquiry</button><button class="filter" data-filter="zine" type="button" aria-pressed="false">Zines & publications</button></div>
+      <div class="work-grid">
+        <!-- Replace these illustrative projects with your real works and links. -->
+        <article class="project" data-category="sound visual"><a class="project-image" href="mailto:hello@example.com?subject=Inquiry%20about%20Signal%20Bloom" aria-label="Inquire about Signal Bloom"><div class="art art-one"></div></a><div class="project-meta"><span class="project-name">Signal Bloom</span><span class="project-type">Live coding / Sound / 2026</span></div><p class="project-description">Acid pulses, shifting geometry, and a voice caught between rhythm and distortion.</p></article>
+        <article class="project" data-category="identity"><a class="project-image" href="mailto:hello@example.com?subject=Inquiry%20about%20Soft%20Power" aria-label="Inquire about Soft Power"><div class="art art-two"></div></a><div class="project-meta"><span class="project-name">Soft Power</span><span class="project-type">Art direction / Identity</span></div><p class="project-description">A visual language exploring femininity as a force, not a fixed aesthetic.</p></article>
+        <article class="project" data-category="visual sound"><a class="project-image" href="mailto:hello@example.com?subject=Inquiry%20about%20Afterimage" aria-label="Inquire about Afterimage"><div class="art art-three"></div></a><div class="project-meta"><span class="project-name">Afterimage</span><span class="project-type">Hydra / Generative visual</span></div><p class="project-description">An audiovisual system made from feedback, repetition, and controlled accidents.</p></article>
+        <article class="project" data-category="identity visual writing research"><a class="project-image" href="mailto:hello@example.com?subject=Inquiry%20about%20Field%20Notes" aria-label="Inquire about Field Notes"><div class="art art-four"></div></a><div class="project-meta"><span class="project-name">Field Notes</span><span class="project-type">Writing / Research / Visual</span></div><p class="project-description">An illustrative intersection of everyday observation, research notes, poetry, and visual storytelling.</p></article>
+        <article class="project" data-category="sound writing"><a class="project-image" href="#music" aria-label="Explore music"><div class="art art-five"><div class="cover-tag">MIFFY / SOUND STUDIES</div><div class="cover-title">A voice<br>in the<br>machine.</div><div class="cover-bottom">LIVE-CODED / ELECTRONIC</div></div></a><div class="project-meta"><span class="project-name">Sound studies</span><span class="project-type">Music / Live coding</span></div><p class="project-description">A space for releases, live sets, experimental rhythms, sampled language, and audiovisual performance. Placeholder presentation.</p></article>
+        <article class="project" data-category="zine writing research"><a class="project-image" href="#zines" aria-label="Explore zines"><div class="art art-six"><div class="zine-paper"><span class="cover-tag">AN OPEN PUBLICATION / ISSUE 001</span><strong>the things<br>we digest</strong><span class="zine-mark">MIFFY<br>NOTES & FRAGMENTS</span></div></div></a><div class="project-meta"><span class="project-name">Notes & fragments</span><span class="project-type">Zine / Poetry / Research</span></div><p class="project-description">A home for future publications connecting poetry, food systems, memory, and cultural observation. Concept cover only.</p></article>
+      </div>
+    </section>
+    <section id="music" class="feature-section wrap" aria-labelledby="music-title"><div class="feature-label mono index">02 / Frequency studies</div><div class="feature-content"><h2 id="music-title">Music as <em>language.</em></h2><p>Acid basslines, voice samples, poetry, generative systems, and dark feminine textures. The music archive will hold performances, live-coding experiments, and releases—where sonic research meets embodied expression.</p><div class="feature-links"><span class="mono">RELEASES / LIVE SETS / AV EXPERIMENTS</span><a href="https://soundcloud.com/" target="_blank" rel="noopener noreferrer">SoundCloud ↗ <small>(replace with your profile)</small></a></div><div class="feature-placeholder"><span class="mono">A listening space is coming together.</span><span class="mono">Add your track URLs or audio files here.</span></div></div></section>
+    <section id="zines" class="feature-section wrap" aria-labelledby="zines-title"><div class="feature-label mono index">03 / The reading room</div><div class="feature-content"><h2 id="zines-title">A glimpse, <em>not the whole story.</em></h2><p>Independent zines, poetry, and printed experiments. Discover each edition through its cover, a short excerpt, and a few preview spreads. Full publications are available to purchase—not freely downloadable.</p><div class="feature-links"><span class="mono">LIMITED PREVIEWS / FULL EDITIONS FOR SALE</span><a href="mailto:hello@example.com?subject=MIFFY%20zine%20purchase%20inquiry">Inquire to buy a zine ↗</a></div><div class="feature-placeholder"><span class="mono">Zine preview shelf / coming soon</span><span class="mono">Add cover artwork and 1–3 low-resolution sample spreads here. Replace the inquiry link with your checkout URL when ready.</span></div></div></section>
+    <section class="statement wrap"><div class="mono index">04 / A point of view</div><p>I research and write at the meeting point of <span>ordinary gestures</span> and intricate systems—where food, memory, human behavior, and cultural narratives become material for poetry, sound, and image.</p></section>
+    <section class="about" id="about"><div class="about-grid wrap"><div><div class="mono" style="color:#865d71">05 / The practice</div><h2>Between<br><em>systems</em><br>& senses.</h2><div class="mono" style="color:#847880">MIFFY / ARTIST & RESEARCHER</div></div><div class="about-body"><p class="lead">MIFFY is an Indonesian experimental artist and researcher working across installation, writing, live-coded music, and cultural storytelling.</p><p class="small">Grounded in food science and her professional practice as a market researcher and brand storyteller in healthcare, her artistic and research-led work explores the intersections of human behavior, nutrition, food systems, and cultural narratives.</p><p class="small">Through poetry, literature, sampled voices, experimental electronic sound, and generative visuals, MIFFY turns everyday expressions into intimate, sometimes abrasive compositions. Her dark yet feminine sonic practice blends live coding, acid basslines, and fragmented language, while her branding work finds new ways to translate research and culture into resonant stories.</p><div class="disciplines"><span>Installation</span><span>Writing & poetry</span><span>Zines & self-publishing</span><span>Live-coded music</span><span>Brand storytelling</span><span>Research & cultural inquiry</span><span>Market research</span><span>Food systems</span><span>Generative art</span></div></div></div></section>
+    <section class="contact wrap" id="contact"><div class="mono index">06 / Open channel</div><h2>Let's make<br><em>something</em><br>strange.</h2><p style="max-width:440px;line-height:1.7;color:var(--muted)">Open to commissions, research collaborations, creative strategy, performances, and unexpected conversations.</p><div class="contact-row"><a class="email" href="mailto:hello@example.com">hello@example.com ↗</a><div class="socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://soundcloud.com/" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></section>
+  </main>
+  <footer class="wrap mono"><span>© <span id="year">2026</span> MIFFY</span><span>Art, research, sound & lived experience.</span><a href="#top">Back to top ↑</a></footer>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/hydra-synth@1.3.29/dist/hydra-synth.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const notice = document.getElementById('notice');let noticeTimer;
+    function toast(msg){notice.textContent=msg;notice.classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('show'),3500)}
+    const filterButtons=[...document.querySelectorAll('.filter')],projects=[...document.querySelectorAll('.project')];
+    filterButtons.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.filter;filterButtons.forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});projects.forEach(p=>p.hidden=f!=='all'&&!p.dataset.category.split(' ').includes(f));}));
+    const demoBtn=document.getElementById('demo-toggle'),micBtn=document.getElementById('mic-toggle');
+    let demo=true,micOn=false,audioContext,stream,analyser,frequencyData,hydra;
+    const bands=[0.12,0.14,0.13,0.11];let kick=0,flip=0,hitLock=false;
+    const start=performance.now();
+    function updateBands(){
+      if(micOn&&analyser){analyser.getByteFrequencyData(frequencyData);const size=Math.floor(frequencyData.length/4);for(let i=0;i<4;i++){let sum=0;for(let j=i*size;j<(i+1)*size;j++)sum+=frequencyData[j];bands[i]=bands[i]*.55+sum/(size*255)*.45;}}
+      else {const t=(performance.now()-start)/1000;bands[0]=.24+.18*Math.pow(Math.max(0,Math.sin(t*3.65)),9);bands[1]=.2+.15*(.5+.5*Math.sin(t*.81));bands[2]=.19+.14*(.5+.5*Math.sin(t*1.7));bands[3]=.16+.11*(.5+.5*Math.sin(t*2.2));}
+      const hit=bands[0]>.37;
+      if(hit&&!hitLock&&kick<.3)flip=(flip+1)%4;
+      hitLock=hit;
+      kick=Math.max(hit?1:0,kick*.9);
+    }
+    // Direct adaptation of the supplied Hydra sketch, keeping its feedback,
+    // kick-triggered kaleidoscope, geometry, and monochrome postprocessing.
+    function initHydra(){
+      if(typeof Hydra==='undefined'){toast('Hydra CDN unavailable; showing visual fallback.');return;}
+      try{
+        hydra=new Hydra({canvas:document.getElementById('hydra-canvas'),detectAudio:false,makeGlobal:false,autoLoop:true});
+        const {src,shape,voronoi,noise,render,o0,o1}=hydra.synth;
+        // Audio analysis is handled by WebAudio to work across Hydra versions.
+        // The four frequency bands mirror a.setBins(4), with smoothing above.
+        hydra.synth.update=updateBands;
+        src(o0)
+          .scale(()=>1.003+kick*.02)
+          .rotate(()=>(bands[2]-.2)*.04)
+          .modulate(voronoi(()=>20+bands[1]*40,()=>.5+bands[3]*5,0),()=>.01+bands[0]*.06)
+          .color(.93,.93,.93)
+          .layer(shape(()=>4+flip*2,()=>.03+bands[0]*.08,.01)
+            .repeat(()=>6+bands[1]*10,()=>6+bands[2]*10)
+            .modulateRotate(noise(()=>2+bands[3]*8),()=>kick*2)
+            .luma(.5))
+          .kaleid(()=>2+flip*2)
+          .saturate(0)
+          .out(o0);
+        src(o0).contrast(()=>1.1+kick*.15).out(o1);
+        render(o1);
+        // Seed the feedback buffer so the artwork is visible immediately.
+        hydra.synth.osc(7,.08,.35).kaleid(6).brightness(-.32).out(o0);
+        setTimeout(()=>{
+          src(o0).scale(()=>1.003+kick*.02).rotate(()=>(bands[2]-.2)*.04)
+            .modulate(voronoi(()=>20+bands[1]*40,()=>.5+bands[3]*5,0),()=>.01+bands[0]*.06)
+            .color(.93,.93,.93)
+            .layer(shape(()=>4+flip*2,()=>.03+bands[0]*.08,.01)
+              .repeat(()=>6+bands[1]*10,()=>6+bands[2]*10)
+              .modulateRotate(noise(()=>2+bands[3]*8),()=>kick*2).luma(.5))
+            .kaleid(()=>2+flip*2).saturate(0).out(o0);
+        },500);
+      }catch(error){console.warn('Hydra initialization:',error);toast('Using visual fallback; Hydra could not initialize.');}
+    }
+    // Animation runs with or without Hydra, providing a constant living visual.
+    function animate(){if(!hydra)updateBands();requestAnimationFrame(animate)}requestAnimationFrame(animate);
+    demoBtn.addEventListener('click',async()=>{if(micOn){await stopMic()}demo=true;demoBtn.classList.add('active');demoBtn.setAttribute('aria-pressed','true');toast('Demo-reactive visual enabled');});
+    async function stopMic(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(audioContext){await audioContext.close();audioContext=null}micOn=false;analyser=null;micBtn.classList.remove('active');micBtn.setAttribute('aria-pressed','false');micBtn.textContent='♩ Enable microphone'}
+    micBtn.addEventListener('click',async()=>{
+      if(micOn){await stopMic();demo=true;demoBtn.classList.add('active');demoBtn.setAttribute('aria-pressed','true');toast('Microphone off · demo active');return;}
+      if(!navigator.mediaDevices?.getUserMedia){toast('Microphone requires HTTPS or localhost.');return}
+      try{stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});audioContext=new(window.AudioContext||window.webkitAudioContext)();await audioContext.resume();const source=audioContext.createMediaStreamSource(stream);analyser=audioContext.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.55;frequencyData=new Uint8Array(analyser.frequencyBinCount);source.connect(analyser);micOn=true;demo=false;demoBtn.classList.remove('active');demoBtn.setAttribute('aria-pressed','false');micBtn.classList.add('active');micBtn.setAttribute('aria-pressed','true');micBtn.textContent='● Mic on · click to stop';toast('Live microphone visual enabled');}catch(err){console.warn(err);toast('Microphone permission denied or unavailable.');await stopMic()}
+    });
+    initHydra();
+  })();
+  </script>
+</body>
+</html>
