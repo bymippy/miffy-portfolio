@@ -1,5 +1,4 @@
 # MIFFY website update
-Deploy these files to the existing static Vercel project root. Keep any additional existing assets or routes.
 
 Homepage includes Maternal Solitude and EPK links. EPK is at /epk/. The original Hydra scripts are unchanged.
 
