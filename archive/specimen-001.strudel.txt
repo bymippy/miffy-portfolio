@@ -1,0 +1,268 @@
+// @title ILLEGIBLE FREQUENCIES — 001
+// @by Miffy
+// A STUDY OF BEING HUMAN
+// Human DNA sonification
+// 92 BPM / 116 cycles / 5:03
+
+setcpm(92/4)
+
+// ========================================
+// 00 — GENETIC MATERIAL
+// ========================================
+
+const dna = 'GATCACAGGTCTATCACCCTATTAACCACTCACGGGAGCTCTCCATGCATTTGGTATTTTCGTCTGGGGGGTATGCACGCGATAGCATTGCGAGACGCTGGAGCCGGAGCACCCTATGTCGCAGTATCTGTCTTTGATTC'
+
+const geneticCode = {
+  A: 0,
+  T: 1,
+  G: 2,
+  C: 3
+}
+
+const complement = {
+  A: 'T',
+  T: 'A',
+  G: 'C',
+  C: 'G'
+}
+
+const bases = dna.split('')
+
+const strandA = m(
+  bases.map(x => geneticCode[x]).join(' ')
+)
+
+const strandB = m(
+  bases.map(x => geneticCode[complement[x]]).join(' ')
+)
+
+const strandC = m(
+  dna.split('').reverse().map(x => geneticCode[x]).join(' ')
+)
+
+// ========================================
+// 01 — BLACK / THE BODY
+// Original genetic sequence
+// ========================================
+
+const body = n(strandA)
+  .slow(32)
+  .scale("F#2:pelog")
+  .s("sine")
+  .attack(.08)
+  .release(.6)
+  .lpf(380)
+  .room(.25)
+  .gain(.24)
+  .orbit(1)
+
+// ========================================
+// 02 — BLUE / THE MEMORY
+// Complementary sequence
+// ========================================
+
+const memory = n(strandB)
+  .slow(24)
+  .scale("F#5:pelog")
+  .s("triangle")
+  .attack(.04)
+  .release(1.8)
+  .hpf(500)
+  .lpf(4200)
+  .delay(.4)
+  .delaytime(.375)
+  .delayfeedback(.4)
+  .room(.8)
+  .pan(sine.slow(7).range(.1,.9))
+  .gain(.13)
+  .orbit(2)
+
+// ========================================
+// 03 — PINK / THE DESIRE
+// Reversed genetic sequence
+// ========================================
+
+const desire = n(strandC)
+  .slow(40)
+  .scale("F#6:pelog")
+  .s("sine")
+  .attack(.15)
+  .release(2.4)
+  .hpf(900)
+  .room(.9)
+  .delay(.3)
+  .pan(sine.slow(11).range(.1,.9))
+  .gain(.1)
+  .orbit(3)
+
+// ========================================
+// 04 — HEARTBEAT
+// ========================================
+
+const heartbeat = s("bd ~ [bd ~] ~")
+  .bank("RolandTR909")
+  .lpf(160)
+  .room(.12)
+  .gain(.35)
+
+const sub = n(strandA)
+  .slow(64)
+  .scale("F#1:pelog")
+  .s("sine")
+  .attack(.05)
+  .release(.45)
+  .lpf(130)
+  .gain(.2)
+
+// ========================================
+// 05 — BREATHING MATTER
+// ========================================
+
+const breath = s("pink ~ ~ pink")
+  .slow(2)
+  .attack(.4)
+  .release(1.2)
+  .hpf(1800)
+  .lpf(5000)
+  .pan(sine.slow(5).range(.15,.85))
+  .room(.85)
+  .gain(.04)
+  .orbit(4)
+
+// ========================================
+// 06 — MUTATION
+// ========================================
+
+const mutation = n(strandA)
+  .slow(12)
+  .scale("F#4:pelog")
+  .s("sawtooth")
+  .attack(.015)
+  .release(.15)
+  .lpf(sine.slow(8).range(350,1800))
+  .lpq(8)
+  .distort("1.5:.15")
+  .delay(.25)
+  .room(.4)
+  .pan(sine.slow(3).range(.2,.8))
+  .gain(.09)
+  .orbit(5)
+
+// ========================================
+// 07 — CELLULAR GLASS
+// ========================================
+
+const glass = n(strandB)
+  .slow(16)
+  .scale("F#7:pelog")
+  .s("triangle")
+  .attack(.005)
+  .release(.6)
+  .hpf(1800)
+  .delay(.45)
+  .delayfeedback(.4)
+  .room(.85)
+  .pan(sine.slow(4).range(0,1))
+  .gain(.055)
+  .orbit(6)
+
+// ========================================
+// 08 — FRAGMENTED MATTER
+// ========================================
+
+const fragments = s("~ hh [~ hh] ~ hh ~ [hh hh] ~")
+  .bank("RolandTR909")
+  .hpf(5000)
+  .gain(".04 .08 .03 .06")
+  .pan(rand.range(.1,.9))
+  .room(.45)
+  .orbit(7)
+
+const softMetal = s("~ rim ~ ~")
+  .bank("RolandTR909")
+  .slow(2)
+  .hpf(1400)
+  .delay(.5)
+  .room(.8)
+  .pan(sine.slow(5))
+  .gain(.055)
+  .orbit(7)
+
+// ========================================
+// 09 — LIFE CYCLE
+// ========================================
+
+$: arrange(
+
+  // I — BEFORE EXISTENCE
+  [12, stack(
+    breath,
+    desire.gain(.065)
+  )],
+
+  // II — THE FIRST CELL
+  [16, stack(
+    body,
+    memory.gain(.09),
+    breath,
+    desire
+  )],
+
+  // III — THE BODY REMEMBERS
+  [16, stack(
+    body,
+    memory,
+    desire,
+    heartbeat.gain(.22),
+    sub,
+    glass
+  )],
+
+  // IV — REPLICATION
+  [16, stack(
+    body,
+    memory,
+    desire,
+    heartbeat,
+    sub,
+    fragments,
+    softMetal,
+    glass
+  )],
+
+  // V — MUTATION
+  [20, stack(
+    body,
+    memory,
+    desire,
+    heartbeat,
+    sub,
+    mutation,
+    fragments,
+    glass,
+    softMetal
+  )],
+
+  // VI — DISSOLUTION
+  [16, stack(
+    memory,
+    desire,
+    mutation.gain(.06),
+    breath,
+    glass.gain(.035)
+  )],
+
+  // VII — WHAT REMAINS
+  [12, stack(
+    body.gain(.13),
+    desire.gain(.075),
+    breath
+  )],
+
+  // VIII — RETURN TO SILENCE
+  [8, stack(
+    desire.gain(.035),
+    breath.gain(.015)
+  )]
+
+)
